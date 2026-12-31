@@ -120,6 +120,42 @@ pub fn bit_named(encoding: u32, names: &[&str], name: &str) -> Option<bool> {
     Some((encoding >> index) & 1 == 1)
 }
 
+/// Build an encoding from named Booleans. Names are low bit first.
+///
+/// Bit `i` is set from `values[i]` when `names` and `values` have the same
+/// length and that length is in `1..=16`. Bit 0 is the least significant bit,
+/// matching [`bit_named`] and [`eval`].
+///
+/// `pack_named` builds the encoding. It does not check the predicate.
+pub fn pack_named(names: &[&str], values: &[bool]) -> Result<u32, String> {
+    if names.len() != values.len() {
+        return Err(format!(
+            "names length {} does not match values length {}",
+            names.len(),
+            values.len()
+        ));
+    }
+    let len = names.len();
+    if len == 0 || len > 16 {
+        return Err("names length must be in 1..=16".into());
+    }
+    for (i, name) in names.iter().enumerate() {
+        if name.is_empty() {
+            return Err("empty name".into());
+        }
+        if names[..i].contains(name) {
+            return Err(format!("duplicate name: {name}"));
+        }
+    }
+    let mut encoding = 0u32;
+    for (i, value) in values.iter().enumerate() {
+        if *value {
+            encoding |= 1u32 << i;
+        }
+    }
+    Ok(encoding)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

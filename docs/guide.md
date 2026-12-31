@@ -11,7 +11,11 @@ encoding bit 0 = names[0]
 encoding bit 1 = names[1]
 ```
 
-`bit_named(encoding, names, name)` reads one bit back when you need a label. The expression itself uses numeric indexes.
+Names are low bit first: `names[0]` is bit 0, the least significant bit. `pack_named(names, values)` builds that encoding from named Booleans. `bit_named(encoding, names, name)` reads one bit back when you need a label. The expression itself uses numeric indexes.
+
+`pack_named` builds the encoding. It does not check the predicate. After packing, call `eval` or `check` with the numeric expression. A swapped pair of names would pack the wrong bits, so keep one name list for packing and for reading bits back.
+
+`pack_named` requires the two slices to have the same length, and that length must be in `1..=16`. It rejects an empty name and a repeated name. A repeated name would make `bit_named` recover only the first copy.
 
 ## Oracle
 
