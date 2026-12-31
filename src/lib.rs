@@ -1,6 +1,15 @@
 //! Frozen Boolean predicate with an exhaustive vector check.
 //!
 //! Bit 0 is the least significant bit of the encoding.
+//!
+//! ```
+//! use frozen_guard::{check, Expr};
+//!
+//! let expr = Expr::and(Expr::bit(0), Expr::negate(Expr::bit(1)));
+//! let result = check(&expr, 2, |encoding| encoding & 1 != 0 && encoding & 2 == 0).unwrap();
+//! assert!(result.passed);
+//! assert_eq!(result.vectors, 4);
+//! ```
 
 #![forbid(unsafe_code)]
 
