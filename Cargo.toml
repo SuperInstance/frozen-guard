@@ -1,6 +1,6 @@
 [package]
 name = "frozen-guard"
-version = "0.1.2"
+version = "0.1.3"
 edition = "2021"
 rust-version = "1.77"
 license = "MIT OR Apache-2.0"
@@ -8,6 +8,7 @@ description = "Evaluate a frozen Boolean predicate and check every encoded input
 readme = "README.md"
 repository = "https://github.com/SuperInstance/frozen-guard"
 homepage = "https://github.com/SuperInstance/frozen-guard"
+documentation = "https://docs.rs/frozen-guard"
 keywords = ['boolean', 'verification', 'logic']
 categories = ['algorithms']
 

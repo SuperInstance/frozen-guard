@@ -1,5 +1,7 @@
 # frozen-guard
 
+[Source](https://github.com/SuperInstance/frozen-guard) · [API docs](https://docs.rs/frozen-guard) · [crates.io](https://crates.io/crates/frozen-guard)
+
 `frozen-guard` evaluates a Boolean predicate and checks it against an oracle on every input encoding. The predicate is frozen: the expression does not change during the check. Bit 0 is the least significant bit of the encoding.
 
 A passing check shows that the predicate and the oracle agree on every encoding of the stated width. It does not show that the oracle is the right policy.
@@ -86,6 +88,13 @@ If the fault term is omitted, encoding `15` is a counterexample: request, fix, d
 4. If `passed` is false, report `counterexample`, `predicate_value`, and `oracle_value`. Do not export.
 5. If `check` returns `Err`, the width or a bit index is illegal. If `pack_named` returns `Err`, the names or values are illegal.
 6. Read [docs/guide.md](docs/guide.md) and [docs/agents.md](docs/agents.md).
+
+## Related crates
+
+- [`const-export`](https://crates.io/crates/const-export): packs a checked rule into a small Rust or C table
+- [`guard-verilog`](https://crates.io/crates/guard-verilog): turns a checked rule into Verilog
+- [`clock-step`](https://crates.io/crates/clock-step): takes the rule's answer as its `permit`
+- [`closed-kb`](https://crates.io/crates/closed-kb): answers over facts and rules instead of bits
 
 ## License
 

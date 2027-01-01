@@ -33,3 +33,7 @@ Names are low bit first. `pack_named` builds the encoding. It does not check the
 ## Out of scope
 
 Learning the predicate, proving the policy, and emitting C or Verilog.
+
+## Does not prove
+
+A passing check does not prove that the oracle is the right policy.
